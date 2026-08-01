@@ -19,3 +19,6 @@ dist/
 # logs
 *.log
 npm-debug.log*
+
+# testing artefacts
+.playwright-mcp/

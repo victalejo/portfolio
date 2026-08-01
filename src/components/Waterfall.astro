@@ -24,9 +24,9 @@ const cats = [...new Set(spans.map((s) => s.cat))] as Category[];
     Trace · {rows.length} spans · {DOMAIN.from}–present
   </figcaption>
 
-  <!-- No role="img" here: it would make every child presentational, hiding the
-       whole timeline from assistive tech while still containing focusable bars.
-       The list is the semantics. -->
+  {/* No role="img" here: it would make every child presentational, hiding the
+      whole timeline from assistive tech while still containing focusable bars.
+      The list is the semantics. */}
   <div class="wf-grid">
     <div class="wf-axis" aria-hidden="true">
       {TICKS.map((t) => (
@@ -57,8 +57,8 @@ const cats = [...new Set(spans.map((s) => s.cat))] as Category[];
                 style={`--l:${r.left}%;--w:${r.width}%;--d:${r.delay}ms`}
               />
             )}
-            <!-- Sibling of the bar, not a child: readable text in the DOM for
-                 screen readers, a tooltip on desktop, static copy on touch. -->
+            {/* Sibling of the bar, not a child: readable text in the DOM for
+                screen readers, a tooltip on desktop, static copy on touch. */}
             <span class="wf-tip" style={`--l:${r.left}%`}>
               {r.note}
               {r.href && <b class="mono">Read the case study →</b>}
@@ -198,6 +198,9 @@ const cats = [...new Set(spans.map((s) => s.cat))] as Category[];
     .wf-tip {
       position: static;
       opacity: 1;
+      /* Must be a block: it is a <span>, and vertical margin on an inline box
+         is ignored — the note would slide up under the absolutely placed bar. */
+      display: block;
       width: auto;
       max-width: none;
       margin-top: .95rem;
