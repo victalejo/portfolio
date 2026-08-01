@@ -1,0 +1,29 @@
+---
+import { SITE } from '../data/site';
+
+/** Astro serves both /work and /work/ — normalise so the active state matches either. */
+const norm = (p: string) => (p.length > 1 ? p.replace(/\/+$/, '') : '/');
+const path = norm(Astro.url.pathname);
+
+const links = [
+  { href: '/work', label: 'Work' },
+  { href: '/writing', label: 'Writing' },
+  { href: '/about', label: 'About' },
+];
+
+// 'page' for the exact page; 'true' for an ancestor section, e.g. Work while
+// reading /work/faro. Marking a section as aria-current="page" would be a lie.
+const current = (href: string): 'page' | 'true' | undefined => {
+  if (path === href) return 'page';
+  return path.startsWith(`${href}/`) ? 'true' : undefined;
+};
+---
+
+<nav class="wrap nav" aria-label="Main">
+  <a href="/" class="brand">{SITE.name}<span class="brand-dot" aria-hidden="true">.</span></a>
+  <div class="nav-links mono">
+    {links.map((l) => (
+      <a href={`${l.href}/`} aria-current={current(l.href)}>{l.label}</a>
+    ))}
+  </div>
+</nav>

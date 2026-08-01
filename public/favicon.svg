@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Victor Cano">
+  <rect width="32" height="32" rx="7" fill="#12181b"/>
+  <!-- A trace waterfall: the signature element of the site, at 16px. -->
+  <rect x="5"  y="8"  width="16" height="4" rx="2" fill="#e4e7e1"/>
+  <rect x="10" y="14" width="14" height="4" rx="2" fill="#7f8b87"/>
+  <rect x="8"  y="20" width="12" height="4" rx="2" fill="#e8a317"/>
+</svg>

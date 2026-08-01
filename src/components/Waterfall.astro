@@ -1,0 +1,213 @@
+---
+import { spans, DOMAIN, NOW, TICKS, CATEGORY_LABEL, type Category } from '../data/trace';
+
+const span = DOMAIN.to - DOMAIN.from;
+const pct = (y: number) => ((y - DOMAIN.from) / span) * 100;
+
+const rows = spans.map((s, i) => {
+  const end = s.end ?? NOW;
+  return {
+    ...s,
+    left: pct(s.start),
+    width: Math.max(pct(end) - pct(s.start), 1.2),
+    open: s.end === null,
+    delay: i * 55,
+    nameId: `wf-n-${i}`,
+  };
+});
+
+const cats = [...new Set(spans.map((s) => s.cat))] as Category[];
+---
+
+<figure class="wf" aria-labelledby="wf-cap">
+  <figcaption id="wf-cap" class="wf-cap mono">
+    Trace · {rows.length} spans · {DOMAIN.from}–present
+  </figcaption>
+
+  <!-- No role="img" here: it would make every child presentational, hiding the
+       whole timeline from assistive tech while still containing focusable bars.
+       The list is the semantics. -->
+  <div class="wf-grid">
+    <div class="wf-axis" aria-hidden="true">
+      {TICKS.map((t) => (
+        <span class="wf-tick" style={`left:${pct(t)}%`}><i class="mono">{t}</i></span>
+      ))}
+      <span class="wf-now" style={`left:${pct(NOW)}%`}><i class="mono">now</i></span>
+    </div>
+
+    <ol class="wf-rows">
+      {rows.map((r) => (
+        <li class="wf-row" data-cat={r.cat}>
+          <span class="wf-name mono" id={r.nameId}>{r.name}</span>
+          <span class="wf-track">
+            {r.href ? (
+              <a
+                class="wf-bar"
+                href={r.href}
+                data-open={r.open}
+                aria-labelledby={r.nameId}
+                style={`--l:${r.left}%;--w:${r.width}%;--d:${r.delay}ms`}
+              />
+            ) : (
+              <span
+                class="wf-bar"
+                data-open={r.open}
+                tabindex="0"
+                aria-labelledby={r.nameId}
+                style={`--l:${r.left}%;--w:${r.width}%;--d:${r.delay}ms`}
+              />
+            )}
+            <!-- Sibling of the bar, not a child: readable text in the DOM for
+                 screen readers, a tooltip on desktop, static copy on touch. -->
+            <span class="wf-tip" style={`--l:${r.left}%`}>
+              {r.note}
+              {r.href && <b class="mono">Read the case study →</b>}
+            </span>
+          </span>
+        </li>
+      ))}
+    </ol>
+  </div>
+
+  <ul class="wf-key">
+    {cats.map((c) => (
+      <li class="mono"><i data-cat={c} aria-hidden="true"></i>{CATEGORY_LABEL[c]}</li>
+    ))}
+  </ul>
+</figure>
+
+<style>
+  .wf { margin: 0; }
+  .wf-cap { color: var(--ink-3); margin-bottom: .9rem; }
+
+  .wf-grid { position: relative; padding-top: 1.4rem; }
+
+  .wf-axis { position: absolute; inset: 0; pointer-events: none; }
+  .wf-tick, .wf-now {
+    position: absolute; top: 0; bottom: 0; width: 1px;
+    background: var(--line-2);
+  }
+  .wf-tick i, .wf-now i {
+    position: absolute; top: -.15rem; left: 0;
+    transform: translateX(-50%);
+    background: var(--paper); padding: 0 .35rem;
+    color: var(--ink-3); font-size: .68rem; letter-spacing: .1em;
+  }
+  .wf-now { background: var(--coral); opacity: .55; }
+  .wf-now i { color: var(--coral); }
+
+  .wf-rows { list-style: none; margin: 0; padding: .4rem 0 0; }
+  .wf-row {
+    display: grid;
+    grid-template-columns: 13.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: 1rem;
+    min-height: 2rem;
+  }
+  .wf-name {
+    color: var(--ink-2);
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: .8rem;
+    text-align: right;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .wf-track { position: relative; height: 1.5rem; }
+
+  .wf-bar {
+    position: absolute;
+    left: var(--l);
+    width: var(--w);
+    top: 50%;
+    height: 9px;
+    margin-top: -4.5px;
+    border-radius: 2px;
+    background: var(--ink-3);
+    display: block;
+    transform-origin: left center;
+    animation: draw .55s cubic-bezier(.2,.8,.3,1) both;
+    animation-delay: var(--d);
+    transition: height .16s, margin-top .16s, filter .16s;
+  }
+  .wf-bar[data-open='true'] {
+    -webkit-mask-image: linear-gradient(90deg, #000 72%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 72%, transparent 100%);
+  }
+  a.wf-bar { cursor: pointer; }
+  a.wf-bar::after {
+    content: '';
+    position: absolute; right: -1px; top: -3px; bottom: -3px;
+    width: 2px; background: var(--beam);
+  }
+  .wf-bar:hover, .wf-bar:focus-visible { height: 15px; margin-top: -7.5px; }
+
+  .wf-row[data-cat='product']  .wf-bar { background: var(--deep); }
+  .wf-row[data-cat='client']   .wf-bar { background: var(--ink-2); }
+  .wf-row[data-cat='research'] .wf-bar { background: var(--coral); }
+  .wf-row[data-cat='hardware'] .wf-bar { background: var(--beam); }
+
+  @keyframes draw { from { transform: scaleX(0); opacity: 0; } to { transform: scaleX(1); opacity: 1; } }
+
+  /* Tooltip. Hidden with opacity, never visibility/display — the note has to
+     stay in the accessibility tree even while it is visually out of the way. */
+  .wf-tip {
+    position: absolute;
+    left: var(--l); top: calc(100% - .1rem);
+    width: max(17rem, 100%);
+    max-width: 22rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 2px solid var(--ink-3);
+    padding: .55rem .7rem;
+    font-family: var(--body);
+    font-size: .82rem;
+    line-height: 1.4;
+    color: var(--ink);
+    opacity: 0;
+    transition: opacity .14s;
+    z-index: 5;
+    pointer-events: none;
+  }
+  .wf-tip b { display: block; margin-top: .35rem; color: var(--deep); font-size: .66rem; letter-spacing: .1em; }
+  .wf-bar:hover ~ .wf-tip,
+  .wf-bar:focus-visible ~ .wf-tip { opacity: 1; }
+
+  .wf-row[data-cat='product']  .wf-tip { border-left-color: var(--deep); }
+  .wf-row[data-cat='research'] .wf-tip { border-left-color: var(--coral); }
+  .wf-row[data-cat='hardware'] .wf-tip { border-left-color: var(--beam); }
+
+  .wf-key { display: flex; flex-wrap: wrap; gap: 1.1rem; list-style: none; padding: 0; margin: 1.4rem 0 0; }
+  .wf-key li { display: flex; align-items: center; gap: .45rem; color: var(--ink-3); font-size: .7rem; }
+  .wf-key i { width: 14px; height: 6px; border-radius: 2px; background: var(--ink-3); }
+  .wf-key i[data-cat='product']  { background: var(--deep); }
+  .wf-key i[data-cat='client']   { background: var(--ink-2); }
+  .wf-key i[data-cat='research'] { background: var(--coral); }
+  .wf-key i[data-cat='hardware'] { background: var(--beam); }
+
+  @media (max-width: 720px) {
+    .wf-row { grid-template-columns: 1fr; gap: .1rem; min-height: 0; margin-bottom: 1.15rem; }
+    .wf-name { text-align: left; font-size: .74rem; white-space: normal; }
+    .wf-track { height: auto; }
+    .wf-bar { top: 0; margin-top: 0; }
+    .wf-bar:hover, .wf-bar:focus-visible { height: 9px; margin-top: 0; }
+
+    /* There is no hover on touch, so the note stops being a tooltip and
+       becomes permanent copy under its bar. */
+    .wf-tip {
+      position: static;
+      opacity: 1;
+      width: auto;
+      max-width: none;
+      margin-top: .95rem;
+      background: none;
+      border: 0;
+      border-left: 2px solid var(--line);
+      border-radius: 0;
+      padding: .05rem 0 .05rem .65rem;
+      color: var(--ink-2);
+      font-size: .78rem;
+    }
+  }
+</style>

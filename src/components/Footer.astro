@@ -1,0 +1,40 @@
+---
+import { SITE, publishedProfiles } from '../data/site';
+
+const year = new Date().getFullYear();
+const profiles = publishedProfiles();
+---
+
+<footer class="footer">
+  <div class="wrap rail">
+    <h2 class="rail-label mono">Contact</h2>
+    <div>
+      <p class="pitch">Have a system that needs building?</p>
+      <p class="links mono">
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        {profiles.map((p) => (
+          <>
+            <span aria-hidden="true"> · </span>
+            <a href={p.href} rel="me noopener">{p.label}</a>
+          </>
+        ))}
+      </p>
+      <p class="mono colophon">
+        {SITE.locationLabel} · {SITE.timezone} · © {year}
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .pitch {
+    font-family: var(--display);
+    font-size: var(--step-1);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    max-width: 24ch;
+  }
+  .links { text-transform: none; letter-spacing: 0; }
+  .colophon { margin-top: 2rem; margin-bottom: 0; }
+</style>

@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const posts = (await getCollection('writing', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const fmt = (d: Date) => d.toISOString().slice(0, 10);
+---
+<Base title="Writing — Victor Cano" description="Notes on distributed systems, agent architecture, Postgres and building alone.">
+  <section class="wrap section rail">
+    <div class="rail-label mono">{posts.length} notes</div>
+    <div>
+      <h1 style="font-size:var(--step-2);margin-bottom:1rem">Writing</h1>
+      <p style="color:var(--ink-2);margin-bottom:2.5rem">
+        Things I worked out the hard way and wrote down so I would not have to work them out twice.
+      </p>
+      {posts.map((p) => (
+        <a class="entry" href={`/writing/${p.id}/`}>
+          <div class="entry-head">
+            <span class="entry-title">{p.data.title}</span>
+            <span class="mono">{fmt(p.data.date)}</span>
+          </div>
+          <p>{p.data.summary}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

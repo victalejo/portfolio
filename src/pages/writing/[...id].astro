@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('writing', ({ data }) => !data.draft);
+  return posts.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<Base title={`${entry.data.title} — Victor Cano`} description={entry.data.summary} type="article">
+  <article class="wrap section rail">
+    <div class="rail-label mono">
+      <time datetime={entry.data.date.toISOString()}>{entry.data.date.toISOString().slice(0, 10)}</time>
+    </div>
+    <div>
+      <h1 style="font-size:var(--step-2);margin-bottom:2rem">{entry.data.title}</h1>
+      <div class="prose"><Content /></div>
+      <p style="border-top:1px solid var(--line);padding-top:1.5rem;margin-top:3rem">
+        <a href="/writing/" class="mono" style="text-transform:none;letter-spacing:0">← All writing</a>
+      </p>
+    </div>
+  </article>
+</Base>

@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+const work = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Work — Victor Cano" description="Case studies: multi-tenant AI agent platforms, observability infrastructure, Rust agent runtimes and robotics.">
+  <section class="wrap section rail">
+    <div class="rail-label mono">{work.length} projects</div>
+    <div>
+      <h1 style="font-size:var(--step-2);margin-bottom:1rem">Work</h1>
+      <p style="color:var(--ink-2);margin-bottom:2.5rem">
+        Long-form write-ups of the systems worth explaining — what the constraint was,
+        what I chose, and what I would do differently.
+      </p>
+      {work.map((p) => (
+        <a class="entry" href={`/work/${p.id}/`}>
+          <div class="entry-head">
+            <span class="entry-title">{p.data.title}</span>
+            <span class="mono status" data-s={p.data.status}>{p.data.status} · {p.data.years}</span>
+          </div>
+          <p>{p.data.tagline}</p>
+          <ul class="tags">{p.data.stack.map((t) => <li class="tag">{t}</li>)}</ul>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

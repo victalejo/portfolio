@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+
+const stack = [
+  { k: 'Languages', v: 'Go · Rust · Python · TypeScript · Dart · Kotlin · PHP · SQL' },
+  { k: 'Backend', v: 'Axum · Gin · FastAPI · Laravel · gRPC · REST · WebSockets · Celery' },
+  { k: 'Frontend', v: 'Next.js 15 · React · SvelteKit · Astro · Flutter · Tailwind' },
+  { k: 'Data', v: 'PostgreSQL (RLS, pgvector) · ClickHouse · Redis · S3-compatible object storage' },
+  { k: 'AI', v: 'Pydantic AI · LiteLLM · Langfuse · embeddings & retrieval · agent orchestration' },
+  { k: 'Infra', v: 'Docker · AWS · Cloudflare · Tailscale · self-managed VPS · CI/CD' },
+];
+
+const facts = [
+  ['Based in', 'Pereira, Colombia (UTC−5)'],
+  ['Working since', '2013 — first paid work at 16'],
+  ['Languages', 'Spanish (native) · English (professional)'],
+  ['Available for', 'Remote full-time roles and contract work'],
+];
+---
+<Base title="About — Victor Cano" description="Self-taught solutions architect in Pereira, Colombia. Twelve years of production software, no degree.">
+  <section class="wrap section rail">
+    <div class="rail-label mono">About</div>
+    <div>
+      <h1 style="font-size:var(--step-2);margin-bottom:1.5rem">Twelve years in, no degree.</h1>
+      <div class="prose">
+        <p>
+          I wrote my first line of code at thirteen because I wanted a thing to exist and
+          nobody was going to build it for me. That is still, more or less, the whole method.
+        </p>
+        <p>
+          I never went to university. What I have instead is a long tail of production
+          systems: membership platforms for a Peruvian officers’ club, infrastructure tooling
+          for a Brooklyn startup, ten-plus Flutter apps in the stores, a multi-tenant AI agent
+          platform, an observability stack I wrote in Rust because the hosted ones were priced
+          for companies with a finance department.
+        </p>
+        <p>
+          I work best when I understand a system down to its mechanism. I would rather spend
+          a day reading the protocol spec than a week guessing at a client library. That habit
+          is slow on Monday and very fast by Thursday.
+        </p>
+        <p>
+          Outside the terminal: chess, astrophysics, marine biology, and a 6-DOF robot arm
+          slowly taking over my desk.
+        </p>
+      </div>
+
+      <dl class="facts">
+        {facts.map(([k, v]) => (
+          <div><dt class="mono">{k}</dt><dd>{v}</dd></div>
+        ))}
+      </dl>
+
+      <h2 style="font-size:var(--step-1);margin:3rem 0 1rem">What I reach for</h2>
+      <dl class="facts">
+        {stack.map((s) => (
+          <div><dt class="mono">{s.k}</dt><dd>{s.v}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .facts { margin: 2.5rem 0 0; }
+  .facts > div {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr);
+    gap: 1rem;
+    border-top: 1px solid var(--line);
+    padding-block: .8rem;
+  }
+  .facts dt { color: var(--ink-3); }
+  .facts dd { margin: 0; color: var(--ink-2); }
+  @media (max-width: 620px) {
+    .facts > div { grid-template-columns: 1fr; gap: .1rem; }
+  }
+</style>

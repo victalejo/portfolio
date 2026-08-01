@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const work = await getCollection('work');
+  return work.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+<Base title={`${d.title} — Victor Cano`} description={d.tagline}>
+  <article class="wrap section rail">
+    <aside class="rail-label mono">
+      <div>{d.role}</div>
+      <div style="margin-top:.5rem">{d.years}</div>
+      <div class="status" data-s={d.status} style="margin-top:.5rem">{d.status}</div>
+      {d.links.length > 0 && (
+        <div style="margin-top:1.2rem;display:flex;flex-direction:column;gap:.35rem">
+          {d.links.map((l) => <a href={l.href} style="text-transform:none;letter-spacing:0">{l.label} →</a>)}
+        </div>
+      )}
+    </aside>
+
+    <div>
+      <h1 style="font-size:var(--step-2)">{d.title}</h1>
+      <p style="font-size:var(--step-1);line-height:1.45;color:var(--ink-2);max-width:44ch;margin-top:.9rem">{d.tagline}</p>
+
+      {d.metrics.length > 0 && (
+        <div class="metrics">
+          {d.metrics.map((m) => (
+            <div class="metric"><b>{m.value}</b><span class="mono">{m.label}</span></div>
+          ))}
+        </div>
+      )}
+
+      <ul class="tags" style="margin-bottom:2.2rem">{d.stack.map((t) => <li class="tag">{t}</li>)}</ul>
+
+      <div class="prose"><Content /></div>
+
+      <p style="border-top:1px solid var(--line);padding-top:1.5rem;margin-top:3rem">
+        <a href="/work/" class="mono" style="text-transform:none;letter-spacing:0">← All work</a>
+      </p>
+    </div>
+  </article>
+</Base>
