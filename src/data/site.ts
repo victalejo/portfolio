@@ -23,7 +23,7 @@ export const yearsIn = (now: Date = new Date()): number => {
 export const SITE = {
   name: 'Victor Cano',
   jobTitle: 'Solutions architect & backend engineer',
-  email: 'hola@victorcano.dev',
+  email: 'hola@victalejo.dev',
   locality: 'Pereira',
   country: 'CO',
   locationLabel: 'Pereira, Colombia',

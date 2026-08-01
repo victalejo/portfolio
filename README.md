@@ -1,4 +1,4 @@
-# victorcano.dev
+# victalejo.dev
 
 Personal portfolio. Astro 7 + MDX, static output, zero client-side framework.
 
@@ -55,25 +55,28 @@ public/
 
 ## Regenerating the social card
 
-`public/og.png` is a static file rendered once from an HTML template with headless Chrome
-(no build-time dependency). To change it, edit the template and re-run:
+`public/og.png` is a static file rendered once from `tools/og-card.html` with headless
+Chrome — deliberately not a build-time dependency. To change it, edit that template and
+re-run:
 
 ```bash
 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
   --headless --disable-gpu --hide-scrollbars \
   --force-device-scale-factor=2 --window-size=1200,630 \
   --virtual-time-budget=8000 \
-  --screenshot=public/og.png og.html
+  --screenshot=public/og.png tools/og-card.html
 ```
 
-If the dimensions change, update `og:image:width` / `og:image:height` in `Base.astro`.
+The card prints the domain in its footer, so a domain change means regenerating it —
+editing `site` in `astro.config.mjs` is not enough. If the output dimensions change,
+update `og:image:width` / `og:image:height` in `Base.astro` to match.
 
 ## Deploy
 
 Static output, so anything works. On your own VPS:
 
 ```bash
-npm run build && rsync -avz --delete dist/ user@host:/var/www/victorcano.dev/
+npm run build && rsync -avz --delete dist/ user@host:/var/www/victalejo.dev/
 ```
 
 ## Before going live

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://victorcano.dev/sitemap-index.xml
+Sitemap: https://victalejo.dev/sitemap-index.xml

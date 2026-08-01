@@ -1,0 +1,68 @@
+<!doctype html>
+<!--
+  Source for public/og.png (the social card).
+
+  Rendered once with headless Chrome — deliberately not a build-time dependency,
+  since the card changes about as often as the job title does. See the README for
+  the exact command. If the output dimensions change, update og:image:width and
+  og:image:height in src/layouts/Base.astro to match.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,700&family=Newsreader:opsz,wght@6..72,400&family=JetBrains+Mono:wght@500&display=block">
+<style>
+  /* Mirrors the light-mode tokens in src/styles/global.css. */
+  :root {
+    --ink: #12181b; --ink-2: #46524f; --ink-3: #7f8b87;
+    --paper: #e4e7e1; --line: #c6ccc3;
+    --beam: #e8a317; --deep: #17394d; --coral: #b3403a;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    width: 1200px; height: 630px; overflow: hidden;
+    background: var(--paper); color: var(--ink);
+    font-family: 'Newsreader', Georgia, serif;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 68px 76px 60px;
+  }
+  .mono { font-family: 'JetBrains Mono', monospace; font-weight: 500;
+          font-size: 15px; letter-spacing: .14em; text-transform: uppercase; }
+  .eyebrow { color: var(--ink-3); }
+  h1 { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700;
+       font-size: 104px; line-height: .98; letter-spacing: -.035em; margin: 22px 0 0; }
+  h1 i { font-style: normal; color: var(--beam); }
+  .lead { font-size: 30px; line-height: 1.35; color: var(--ink-2);
+          max-width: 24ch; margin-top: 20px; }
+
+  /* Mini trace waterfall — echoes the homepage element. */
+  .wf { border-top: 1px solid var(--line); padding-top: 26px; }
+  .bar { height: 9px; border-radius: 2px; margin-bottom: 9px; }
+  .foot { display: flex; justify-content: space-between; align-items: baseline;
+          border-top: 1px solid var(--line); padding-top: 22px; margin-top: 26px; }
+  .foot .mono { color: var(--ink-3); }
+</style>
+</head>
+<body>
+  <header>
+    <div class="mono eyebrow">Pereira, Colombia · UTC−5</div>
+    <h1>Victor Cano<i>.</i></h1>
+    <p class="lead">Solutions architect &amp; backend engineer.</p>
+  </header>
+
+  <div>
+    <div class="wf">
+      <div class="bar" style="width:62%;margin-left:0;background:var(--ink-2)"></div>
+      <div class="bar" style="width:34%;margin-left:18%;background:var(--deep)"></div>
+      <div class="bar" style="width:26%;margin-left:41%;background:var(--coral)"></div>
+      <div class="bar" style="width:31%;margin-left:56%;background:var(--beam)"></div>
+    </div>
+    <div class="foot">
+      <span class="mono">Go · Rust · Python · TypeScript</span>
+      <span class="mono">victalejo.dev</span>
+    </div>
+  </div>
+</body>
+</html>

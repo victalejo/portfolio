@@ -5,7 +5,7 @@ import sitemap from '@astrojs/sitemap';
 const google = fontProviders.google();
 
 export default defineConfig({
-  site: 'https://victorcano.dev',
+  site: 'https://victalejo.dev',
   integrations: [mdx(), sitemap()],
 
   // Self-hosted at build time: no render-blocking request to fonts.googleapis.com,
