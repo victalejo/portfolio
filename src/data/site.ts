@@ -7,6 +7,19 @@ export interface Profile {
   href: string;
 }
 
+/** First line of code, at thirteen. Everything that counts years counts from here. */
+export const START = new Date('2013-11-10T00:00:00Z');
+
+/**
+ * Whole years since START, evaluated at build time. Rebuilding in November rolls
+ * the number over on its own, so no copy has to be edited on an anniversary.
+ */
+export const yearsIn = (now: Date = new Date()): number => {
+  const anniversary = Date.UTC(now.getUTCFullYear(), START.getUTCMonth(), START.getUTCDate());
+  const elapsed = now.getUTCFullYear() - START.getUTCFullYear();
+  return now.getTime() < anniversary ? elapsed - 1 : elapsed;
+};
+
 export const SITE = {
   name: 'Victor Cano',
   jobTitle: 'Solutions architect & backend engineer',

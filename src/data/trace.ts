@@ -45,8 +45,13 @@ export const CATEGORY_LABEL: Record<Category, string> = {
 export const spans: Span[] = [
   {
     name: 'Teaching myself to ship',
-    start: 2013, end: 2019, cat: 'research',
-    note: 'Started at 13. PHP, then everything else. No degree, no bootcamp.',
+    start: 2013, end: 2017, cat: 'research',
+    note: 'Started at 13. PHP first, then everything else. No degree, no bootcamp.',
+  },
+  {
+    name: 'First paid work',
+    start: 2017, end: 2019, cat: 'client',
+    note: 'Odd jobs at 16 — small sites and fixes, while still learning in the open.',
   },
   {
     name: 'Freelance engineering',

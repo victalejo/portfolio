@@ -1,5 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
+import { yearsIn } from '../data/site';
+
+const years = yearsIn();
 
 const stack = [
   { k: 'Languages', v: 'Go · Rust · Python · TypeScript · Dart · Kotlin · PHP · SQL' },
@@ -12,16 +15,20 @@ const stack = [
 
 const facts = [
   ['Based in', 'Pereira, Colombia (UTC−5)'],
-  ['Working since', '2013 — first paid work at 16'],
+  ['Building since', '2013 — age 13'],
+  ['Working since', '2017 — first paid project at 16'],
   ['Languages', 'Spanish (native) · English (professional)'],
   ['Available for', 'Remote full-time roles and contract work'],
 ];
 ---
-<Base title="About — Victor Cano" description="Self-taught solutions architect in Pereira, Colombia. Twelve years of production software, no degree.">
+<Base
+  title="About — Victor Cano"
+  description={`Self-taught solutions architect in Pereira, Colombia. ${years} years of production software, no degree.`}
+>
   <section class="wrap section rail">
     <div class="rail-label mono">About</div>
     <div>
-      <h1 style="font-size:var(--step-2);margin-bottom:1.5rem">Twelve years in, no degree.</h1>
+      <h1 style="font-size:var(--step-2);margin-bottom:1.5rem">{years} years in, no degree.</h1>
       <div class="prose">
         <p>
           I wrote my first line of code at thirteen because I wanted a thing to exist and
