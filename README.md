@@ -73,11 +73,38 @@ update `og:image:width` / `og:image:height` in `Base.astro` to match.
 
 ## Deploy
 
-Static output, so anything works. On your own VPS:
+Live at https://victalejo.dev, on the `dev` box (`ssh dev`), behind the Traefik that
+already fronts the other services there. `deploy/` holds everything that setup needs:
+
+| file | role |
+|---|---|
+| `deploy/compose.traefik.yml` | nginx container, joins `traefik-public`, routes the apex and 301s `www` |
+| `deploy/nginx.conf` | static serving, URL resolution, cache headers |
+
+The build is a **read-only bind mount**, not baked into an image. A redeploy is therefore
+just an rsync — no image build, no container restart, no downtime:
 
 ```bash
-npm run build && rsync -avz --delete dist/ user@host:/var/www/victalejo.dev/
+npm run build
+rsync -az --delete dist/ dev:/home/victalejo/portfolio/dist/
 ```
+
+First-time setup, or after editing anything in `deploy/`:
+
+```bash
+scp deploy/compose.traefik.yml deploy/nginx.conf dev:/home/victalejo/portfolio/
+ssh dev 'cd portfolio && docker compose -f compose.traefik.yml up -d'
+```
+
+Notes:
+
+- **TLS is automatic.** Traefik resolves certificates through Let's Encrypt over an HTTP
+  challenge, which needs the domain's A record pointing at the host and port 80 reachable.
+  Both are already true; nothing to renew by hand.
+- **Caching is split.** `/_astro/*` is content-hashed, so it is served `immutable` for a
+  year. HTML is served `no-cache`, otherwise a deploy would stay invisible behind caches.
+- **That host runs other people's production.** It is called `dev` in `~/.ssh/config`, but
+  ~39 containers live there. Scope any `--delete` to `/home/victalejo/portfolio/`.
 
 ## Before going live
 
