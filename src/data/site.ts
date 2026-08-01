@@ -32,9 +32,7 @@ export const SITE = {
 
 export const PROFILES: Profile[] = [
   { label: 'GitHub', href: 'https://github.com/victalejo' },
-  // TODO: add the real LinkedIn URL. Left empty on purpose — an empty href is
-  // skipped everywhere rather than rendered as a link to the LinkedIn homepage.
-  { label: 'LinkedIn', href: '' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/victalejo/' },
 ];
 
 /** Only the profiles that actually point somewhere. */

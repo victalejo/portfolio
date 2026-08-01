@@ -78,9 +78,6 @@ npm run build && rsync -avz --delete dist/ user@host:/var/www/victorcano.dev/
 
 ## Before going live
 
-- [ ] **Add the LinkedIn URL** in `src/data/site.ts`. It is an empty string right now, and
-      empty profiles are skipped rather than rendered as a dead link.
-- [ ] Confirm the GitHub URL in `src/data/site.ts` points at the right account.
 - [ ] Verify the dates in `src/data/trace.ts`; they are approximate.
 - [ ] `src/pages/about.astro` says "Twelve years in" and "first paid work at 16", while the
       timeline starts in 2013 at thirteen. Pick one story.
